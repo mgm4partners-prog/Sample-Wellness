@@ -1,0 +1,372 @@
+/* Mindfulness page */
+
+.view-mindfulness [hidden] { display: none !important; }
+
+.view-mindfulness .mf-muted { color: var(--text-muted); font-size: 14px; }
+.view-mindfulness .mf-subhead { font-size: 13px; font-weight: 650; color: var(--text-muted); margin: var(--space-4) 0 var(--space-2); text-transform: uppercase; letter-spacing: 0.04em; }
+.view-mindfulness .mf-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- Stats ---------- */
+.view-mindfulness .mf-stats {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) 2.4fr;
+  gap: var(--space-4);
+  align-items: stretch;
+}
+.view-mindfulness .mf-today {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  margin: 0;
+  padding: var(--space-4);
+}
+.view-mindfulness .mf-tiles { margin: 0; }
+.view-mindfulness .mf-tabs { margin: var(--space-5) 0 var(--space-4); overflow-x: auto; }
+.view-mindfulness .mf-progress .grid + .grid,
+.view-mindfulness .mf-progress .grid + .card { margin-top: var(--space-4); }
+
+/* ---------- Mood picker ---------- */
+.view-mindfulness .mood-picker { display: flex; flex-direction: column; gap: var(--space-2); }
+.view-mindfulness .mood-picker-label { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.view-mindfulness .mood-picker-row { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-1); }
+.view-mindfulness .mood-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 6px 2px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.view-mindfulness .mood-btn strong { font-size: 16px; }
+.view-mindfulness .mood-btn small { font-size: 11px; color: var(--text-muted); }
+.view-mindfulness .mood-btn:hover:not(:disabled) { border-color: var(--accent); }
+.view-mindfulness .mood-btn.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.view-mindfulness .mood-btn:disabled { opacity: 0.5; cursor: default; }
+
+/* ---------- Shared controls ---------- */
+.view-mindfulness .mf-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+/* ---------- Breathing ---------- */
+.view-mindfulness .mf-breath {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.view-mindfulness .mf-breath-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: var(--space-4);
+  position: sticky;
+  top: var(--space-4);
+}
+.view-mindfulness .mf-orb-wrap {
+  position: relative;
+  width: min(300px, 72vw);
+  aspect-ratio: 1;
+  margin: var(--space-3) auto var(--space-4);
+  display: grid;
+  place-items: center;
+}
+.view-mindfulness .mf-orb-guide {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px dashed color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.view-mindfulness .mf-orb-guide.is-inner {
+  inset: 25%;
+  border-style: solid;
+  border-width: 1px;
+  border-color: var(--border);
+}
+.view-mindfulness .mf-orb {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%,
+    color-mix(in srgb, var(--accent) 35%, var(--surface)) 0%,
+    color-mix(in srgb, var(--accent) 70%, var(--surface)) 55%,
+    var(--accent) 100%);
+  box-shadow: 0 0 0 0 transparent, 0 12px 40px color-mix(in srgb, var(--accent) 30%, transparent);
+  transform: scale(0.5);
+  transition-property: transform, filter;
+  transition-timing-function: ease-in-out;
+  will-change: transform;
+}
+.view-mindfulness .mf-orb[data-kind="hold"],
+.view-mindfulness .mf-orb[data-kind="rest"] { filter: saturate(0.75); }
+.view-mindfulness .mf-orb-text {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  color: var(--accent-contrast);
+  text-align: center;
+  pointer-events: none;
+}
+.view-mindfulness .mf-breath:not(.is-active) .mf-orb-text { color: var(--text); }
+.view-mindfulness .mf-orb-label { font-size: 18px; font-weight: 650; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15); }
+.view-mindfulness .mf-orb-count { font-size: 40px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; min-height: 1em; }
+.view-mindfulness .mf-breath-meta {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  font-size: 14px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  margin-bottom: var(--space-2);
+}
+.view-mindfulness .mf-breath-progress { width: 100%; }
+.view-mindfulness .mf-breath-progress .progress-fill { transition: width 0.1s linear; }
+
+.view-mindfulness .mf-pattern-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--space-2);
+}
+.view-mindfulness .mf-pattern {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.view-mindfulness .mf-pattern strong { font-size: 14px; }
+.view-mindfulness .mf-pattern small { font-size: 12px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.view-mindfulness .mf-pattern:hover:not(:disabled) { border-color: var(--accent); }
+.view-mindfulness .mf-pattern.is-active { border-color: var(--accent); background: var(--accent-soft); }
+.view-mindfulness .mf-pattern:disabled:not(.is-active) { opacity: 0.5; cursor: default; }
+
+.view-mindfulness .mf-pattern-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  font-size: 14px;
+}
+.view-mindfulness .mf-pattern-info p { margin: 0; }
+.view-mindfulness .mf-benefits { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.view-mindfulness .mf-benefits li { display: flex; gap: var(--space-2); align-items: flex-start; }
+.view-mindfulness .mf-benefits svg { color: var(--success); flex-shrink: 0; margin-top: 3px; }
+.view-mindfulness .mf-tip { display: flex; gap: var(--space-2); color: var(--text-muted); font-size: 13px; }
+.view-mindfulness .mf-tip svg { flex-shrink: 0; margin-top: 2px; color: var(--info); }
+
+/* ---------- Guided ---------- */
+.view-mindfulness .mf-library {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: var(--space-3);
+}
+.view-mindfulness .mf-med-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.view-mindfulness .mf-med-card p { margin: 0; flex: 1; font-size: 14px; color: var(--text-muted); }
+.view-mindfulness .mf-med-card-top { display: flex; gap: var(--space-3); align-items: center; }
+.view-mindfulness .mf-med-card-title h4 { margin: 0; font-size: 15px; }
+.view-mindfulness .mf-med-card-title small { color: var(--text-muted); font-size: 12px; }
+.view-mindfulness .mf-med-icon,
+.view-mindfulness .mf-history-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.view-mindfulness .mf-player { max-width: 760px; margin: 0 auto; padding: var(--space-4) var(--space-5) var(--space-5); }
+.view-mindfulness .mf-player-title { font-size: 22px; margin: var(--space-3) 0 var(--space-2); text-align: center; }
+.view-mindfulness .mf-cue-box {
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--space-3);
+  padding: var(--space-5) var(--space-4);
+  margin: var(--space-3) 0;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(160deg, var(--accent-soft), var(--surface-2));
+  text-align: center;
+}
+.view-mindfulness .mf-cue-prev { margin: 0; font-size: 14px; color: var(--text-faint); }
+.view-mindfulness .mf-cue { margin: 0; font-size: 20px; line-height: 1.5; color: var(--text); }
+.view-mindfulness .mf-cue.is-entering { animation: mf-fade-in 1.2s var(--ease); }
+.view-mindfulness .mf-player-pre { margin-bottom: var(--space-3); }
+.view-mindfulness .mf-cue-track {
+  position: relative;
+  height: 8px;
+  border-radius: var(--radius-pill);
+  background: var(--surface-3);
+  margin: var(--space-3) 0 var(--space-2);
+}
+.view-mindfulness .mf-cue-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: inherit;
+  background: var(--accent);
+  transition: width 0.25s linear;
+}
+.view-mindfulness .mf-cue-mark {
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  background: var(--surface);
+  padding: 0;
+  cursor: pointer;
+}
+.view-mindfulness .mf-cue-mark.is-past { border-color: var(--accent); background: var(--accent); }
+.view-mindfulness .mf-cue-mark:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.view-mindfulness .mf-player-times { font-size: 13px; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+
+@keyframes mf-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Unguided timer ---------- */
+.view-mindfulness .mf-timer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: start;
+}
+.view-mindfulness .mf-timer-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0;
+  padding: var(--space-4) var(--space-4) var(--space-5);
+}
+.view-mindfulness .mf-ring {
+  position: relative;
+  width: min(260px, 70vw);
+  aspect-ratio: 1;
+  margin: var(--space-3) auto 0;
+}
+.view-mindfulness .mf-ring-svg { width: 100%; height: 100%; display: block; }
+.view-mindfulness .mf-ring-track { stroke: var(--surface-3); }
+.view-mindfulness .mf-ring-value { stroke: var(--accent); transition: stroke-dashoffset 0.25s linear; }
+.view-mindfulness .mf-ring-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+.view-mindfulness .mf-ring-time { font-size: 44px; font-weight: 700; font-variant-numeric: tabular-nums; line-height: 1; }
+.view-mindfulness .mf-ring-sub { color: var(--text-muted); font-size: 13px; }
+.view-mindfulness .mf-timer.is-active .mf-ring-value { filter: drop-shadow(0 0 6px color-mix(in srgb, var(--accent) 50%, transparent)); }
+.view-mindfulness .mf-timer-custom { max-width: 180px; }
+
+/* ---------- History ---------- */
+.view-mindfulness .mf-history { display: flex; flex-direction: column; gap: var(--space-4); }
+.view-mindfulness .mf-history-day { display: flex; flex-direction: column; }
+.view-mindfulness .mf-history-date {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--border);
+}
+.view-mindfulness .mf-history-date small { color: var(--text-muted); }
+.view-mindfulness .mf-history-row {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) 0;
+  border-bottom: 1px solid var(--border);
+}
+.view-mindfulness .mf-history-row:last-child { border-bottom: 0; }
+.view-mindfulness .mf-history-main { flex: 1; min-width: 0; }
+.view-mindfulness .mf-history-title { font-weight: 600; }
+.view-mindfulness .mf-history-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px var(--space-3);
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.view-mindfulness .mf-history-note { margin: 4px 0 0; font-size: 14px; color: var(--text); white-space: pre-wrap; }
+.view-mindfulness .mf-history-actions { display: flex; align-items: center; gap: var(--space-1); flex-shrink: 0; }
+
+.mf-save-summary { margin: 0 0 var(--space-2); color: var(--text-muted); }
+.mf-save-summary strong { color: var(--text); }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 1100px) {
+  .view-mindfulness .mf-stats { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 860px) {
+  .view-mindfulness .mf-breath,
+  .view-mindfulness .mf-timer { grid-template-columns: minmax(0, 1fr); }
+  .view-mindfulness .mf-breath-stage { position: static; }
+}
+
+@media (max-width: 480px) {
+  .view-mindfulness .mf-cue { font-size: 17px; }
+  .view-mindfulness .mf-cue-box { min-height: 160px; padding: var(--space-4) var(--space-3); }
+  .view-mindfulness .mf-player { padding: var(--space-3); }
+  .view-mindfulness .mf-ring-time { font-size: 36px; }
+  .view-mindfulness .mf-orb-count { font-size: 32px; }
+  .view-mindfulness .mf-history-row { flex-wrap: wrap; }
+  .view-mindfulness .mf-history-actions { width: 100%; justify-content: flex-end; }
+  .view-mindfulness .mood-btn small { font-size: 10px; }
+  .view-mindfulness .mf-pattern-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .view-mindfulness .mf-cue.is-entering { animation: none; }
+}
