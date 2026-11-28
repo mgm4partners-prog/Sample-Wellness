@@ -1,0 +1,516 @@
+/* Body page. Every selector is scoped to .view-body (dialogs also get this class). */
+
+.view-body .body-slot,
+.view-body .body-main {
+  margin-top: var(--space-4);
+}
+
+.view-body .body-main {
+  align-items: start;
+}
+
+.view-body .body-muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.view-body .body-muted + .body-muted {
+  margin-top: var(--space-2);
+}
+
+.view-body .body-note {
+  margin: var(--space-2) 0 0;
+  font-size: 13px;
+  color: var(--warning);
+}
+
+.view-body .body-disclaimer {
+  margin: var(--space-3) 0 0;
+  font-size: 12px;
+  color: var(--text-faint);
+  line-height: 1.4;
+}
+
+/* ---------- Latest tiles ---------- */
+.view-body .body-tiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: var(--space-3);
+}
+
+.view-body .body-tile {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: var(--space-3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.view-body .body-tile:hover {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-sm);
+}
+
+.view-body .body-tile-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.view-body .body-tile-icon {
+  display: inline-flex;
+  color: var(--accent);
+}
+
+.view-body .body-tile-label {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.view-body .body-tile-value {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+}
+
+.view-body .body-tile-value small {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.view-body .body-tile-changes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px var(--space-3);
+  min-height: 20px;
+}
+
+.view-body .body-change {
+  font-size: 12px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-body .body-change.is-good { color: var(--success); }
+.view-body .body-change.is-bad { color: var(--warning); }
+.view-body .body-change.is-neutral { color: var(--text-muted); }
+.view-body .body-change.is-none { color: var(--text-faint); font-weight: 500; }
+
+.view-body .body-tile-foot {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-top: auto;
+}
+
+.view-body .body-tile-foot small {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* ---------- Weight & goal ---------- */
+.view-body .body-weight .card-header,
+.view-body .body-explorer .card-header,
+.view-body .body-history .card-header {
+  flex-wrap: wrap;
+}
+
+.view-body .body-legend {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.view-body .body-goal-swatch {
+  display: inline-block;
+  width: 18px;
+  border-top: 2px dashed var(--text-faint);
+}
+
+.view-body .body-goal {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+.view-body .body-goal-row {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--space-3);
+}
+
+.view-body .body-goal-row > div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.view-body .body-goal-row small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.view-body .body-goal-row strong {
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.view-body .body-goal-empty {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--border);
+}
+
+/* ---------- Big values (BMI, WHR, BP) ---------- */
+.view-body .body-big {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.view-body .body-big strong {
+  font-size: 32px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-body .body-big small {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+/* ---------- BMI gauge ---------- */
+.view-body .body-gauge {
+  position: relative;
+  margin: var(--space-2) 0 4px;
+}
+
+.view-body .body-gauge-track {
+  display: flex;
+  height: 10px;
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  gap: 2px;
+}
+
+.view-body .body-gauge-band.is-under { background: var(--info); opacity: 0.7; }
+.view-body .body-gauge-band.is-healthy { background: var(--success); opacity: 0.8; }
+.view-body .body-gauge-band.is-over { background: var(--warning); opacity: 0.8; }
+.view-body .body-gauge-band.is-obese { background: var(--danger); opacity: 0.75; }
+
+.view-body .body-gauge-marker {
+  position: absolute;
+  top: -4px;
+  width: 4px;
+  height: 18px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--text);
+  box-shadow: 0 0 0 2px var(--surface);
+}
+
+.view-body .body-gauge-labels {
+  display: flex;
+  gap: 2px;
+  margin-bottom: var(--space-3);
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.view-body .body-gauge-labels span {
+  text-align: center;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ---------- Reference lists ---------- */
+.view-body .body-ref {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+}
+
+.view-body .body-ref li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.view-body .body-ref li span:last-child {
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.view-body .body-bands {
+  margin-top: var(--space-3);
+}
+
+.view-body .body-bands summary {
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+/* ---------- Blood pressure ---------- */
+.view-body .body-bp-list {
+  margin: var(--space-3) 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 4px var(--space-4);
+  font-size: 13px;
+}
+
+.view-body .body-bp-list li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 4px 0;
+  border-bottom: 1px dashed var(--border);
+}
+
+.view-body .body-bp-list li span:first-child {
+  flex: 1;
+  color: var(--text-muted);
+}
+
+.view-body .body-bp-list strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.view-body .body-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--text-faint);
+  flex-shrink: 0;
+}
+
+.view-body .body-dot.tone-success { background: var(--success); }
+.view-body .body-dot.tone-warning { background: var(--warning); }
+.view-body .body-dot.tone-danger { background: var(--danger); }
+.view-body .body-dot.tone-info { background: var(--info); }
+
+/* ---------- Explorer ---------- */
+.view-body .body-explorer-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.view-body .body-inline-field {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.view-body .body-inline-field .input {
+  width: auto;
+  min-width: 170px;
+}
+
+.view-body .body-explorer-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: var(--space-2);
+  margin-top: var(--space-4);
+}
+
+.view-body .body-stat {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.view-body .body-stat small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.view-body .body-stat strong {
+  font-size: 15px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- History table ---------- */
+.view-body .body-filter {
+  width: auto;
+  min-width: 160px;
+}
+
+.view-body .body-table-wrap {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.view-body .body-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.view-body .body-table th,
+.view-body .body-table td {
+  padding: var(--space-2);
+  border-bottom: 1px solid var(--border);
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-body .body-table thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--surface);
+}
+
+.view-body .body-table tbody th,
+.view-body .body-table thead th:first-child {
+  text-align: left;
+  position: sticky;
+  left: 0;
+  background: var(--surface);
+  z-index: 1;
+}
+
+.view-body .body-table tbody th {
+  font-weight: 600;
+}
+
+.view-body .body-table tbody tr:hover td,
+.view-body .body-table tbody tr:hover th {
+  background: var(--surface-2);
+}
+
+.view-body .body-table-note {
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-align: left !important;
+  color: var(--text-muted);
+}
+
+.view-body .body-table-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 2px;
+}
+
+.view-body .body-more {
+  display: flex;
+  justify-content: center;
+  margin-top: var(--space-3);
+}
+
+/* ---------- Form dialog ---------- */
+.view-body .body-fieldset {
+  margin: 0;
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.view-body .body-fieldset legend {
+  padding: 0 var(--space-2);
+  font-size: 13px;
+  font-weight: 650;
+  color: var(--text);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .view-body .body-goal-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .view-body .body-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .view-body .body-explorer-controls {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .view-body .body-inline-field .input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .view-body .body-big strong {
+    font-size: 28px;
+  }
+}
+
+@media (max-width: 420px) {
+  .view-body .body-tiles {
+    gap: var(--space-2);
+  }
+
+  .view-body .body-tile {
+    padding: var(--space-2);
+  }
+
+  .view-body .body-tile-value {
+    font-size: 18px;
+  }
+
+  .view-body .body-tile-foot .sparkline {
+    display: none;
+  }
+
+  .view-body .body-fieldset {
+    padding: var(--space-2) var(--space-3) var(--space-3);
+  }
+}

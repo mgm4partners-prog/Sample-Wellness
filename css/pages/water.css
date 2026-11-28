@@ -1,0 +1,366 @@
+/* Water page. Every selector is scoped to .view-water (dialogs also get this class). */
+
+.view-water .water-top {
+  align-items: start;
+}
+
+.view-water .water-stats-wrap {
+  margin: var(--space-4) 0;
+}
+
+.view-water .water-charts {
+  align-items: start;
+}
+
+.view-water .water-muted {
+  margin: 0;
+  font-size: 13px;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.view-water .water-disclaimer {
+  margin: var(--space-3) 0 0;
+  font-size: 12px;
+  color: var(--text-faint);
+}
+
+/* ---------- Progress card ---------- */
+.view-water .water-progress .card-header {
+  flex-wrap: wrap;
+}
+
+.view-water .water-progress-body {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  flex-wrap: wrap;
+}
+
+.view-water .water-ring-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+  margin: 0 auto;
+}
+
+.view-water .water-ring-wrap .ring-label {
+  font-size: 26px;
+}
+
+.view-water .water-ring-wrap .ring-sublabel {
+  font-size: 12px;
+}
+
+.view-water .water-remaining {
+  margin: 0;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+.view-water .water-add {
+  flex: 1;
+  min-width: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.view-water .water-drink-pick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.view-water .water-quick {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-2);
+}
+
+.view-water .water-quick-btn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-height: 92px;
+  padding: var(--space-3) var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  color: var(--text);
+  cursor: pointer;
+  transition: transform 0.12s var(--ease), border-color 0.15s, background 0.15s;
+}
+
+.view-water .water-quick-btn svg {
+  color: var(--series-2);
+}
+
+.view-water .water-quick-btn strong {
+  font-size: 14px;
+}
+
+.view-water .water-quick-btn small {
+  font-size: 12px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.view-water .water-quick-btn:hover {
+  border-color: var(--series-2);
+  background: var(--surface);
+}
+
+.view-water .water-quick-btn:active {
+  transform: scale(0.97);
+}
+
+.view-water .water-custom-btn {
+  align-self: stretch;
+  justify-content: center;
+}
+
+.view-water .water-pace {
+  align-items: flex-start;
+}
+
+/* ---------- Log ---------- */
+.view-water .water-entries {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+.view-water .water-entry {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: 6px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.view-water .water-entry:last-child {
+  border-bottom: 0;
+}
+
+.view-water .water-entry-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  color: var(--drink-color, var(--series-2));
+  background: color-mix(in srgb, var(--drink-color, var(--series-2)) 15%, transparent);
+}
+
+.view-water .water-entry-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  padding: 6px var(--space-2);
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.view-water .water-entry-main:hover {
+  background: var(--surface-2);
+}
+
+.view-water .water-entry-main strong {
+  font-variant-numeric: tabular-nums;
+}
+
+.view-water .water-entry-main span {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.view-water .water-entry-time {
+  margin-left: auto;
+  font-size: 12px;
+  color: var(--text-faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.view-water .water-entry-delete {
+  color: var(--text-faint);
+}
+
+.view-water .water-entry-delete:hover {
+  color: var(--danger);
+}
+
+.view-water .water-log .empty-state {
+  padding: var(--space-5) var(--space-3);
+}
+
+/* ---------- Goal ---------- */
+.view-water .water-goal-value {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+}
+
+.view-water .water-goal-value strong {
+  font-size: 28px;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-water .water-goal-value small {
+  color: var(--text-muted);
+}
+
+.view-water .water-goal-suggest {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+
+.view-water .water-goal-suggest p {
+  margin: 0;
+  font-size: 14px;
+}
+
+.view-water .water-suggest > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+}
+
+.view-water .water-fill-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+/* ---------- Charts ---------- */
+.view-water .water-history .card-header {
+  flex-wrap: wrap;
+}
+
+.view-water .water-history-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2) var(--space-5);
+  margin: var(--space-3) 0;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.view-water .water-history-foot > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.view-water .water-goal-swatch {
+  display: inline-block;
+  width: 18px;
+  border-top: 2px dashed var(--text-faint);
+}
+
+.view-water .water-split {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.view-water .water-split-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: var(--space-2);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+  text-align: center;
+}
+
+.view-water .water-split-tile small {
+  font-size: 12px;
+  color: var(--text-muted);
+}
+
+.view-water .water-split-tile strong {
+  font-size: 20px;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-water .water-split-tile span {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.view-water .water-breakdown .donut {
+  justify-content: center;
+  margin-bottom: var(--space-3);
+}
+
+.view-water .water-breakdown .donut-legend {
+  min-width: 160px;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .view-water .water-progress-body {
+    gap: var(--space-4);
+  }
+}
+
+@media (max-width: 640px) {
+  .view-water .water-progress-body {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .view-water .water-add {
+    min-width: 0;
+  }
+
+  .view-water .water-progress .date-stepper {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 420px) {
+  .view-water .water-quick-btn {
+    min-height: 76px;
+  }
+
+  .view-water .water-ring-wrap .ring-label {
+    font-size: 22px;
+  }
+
+  .view-water .water-split-tile strong {
+    font-size: 17px;
+  }
+
+  .view-water .water-history-foot {
+    gap: var(--space-2) var(--space-3);
+  }
+}
