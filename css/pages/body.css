@@ -386,6 +386,7 @@
 }
 
 .view-body .body-table-wrap {
+  position: relative; /* contain absolutely positioned helpers inside the scroller */
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
