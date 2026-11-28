@@ -7,6 +7,7 @@ import store from './core/store.js';
 import pages, { SECTIONS } from './pages/index.js';
 import { initAchievements } from './services/achievements.js';
 import { initReminders } from './services/reminders.js';
+import { initOnboarding } from './services/onboarding.js';
 
 const ACCENTS = ['teal', 'blue', 'violet', 'rose', 'amber', 'green'];
 
@@ -92,6 +93,7 @@ function boot() {
   router.start({ view: qs('#view'), actions: qs('#topbar-actions'), title: qs('#page-title'), fallback: '/' });
   try { initAchievements(); } catch (e) { console.error('Achievements failed to start', e); }
   try { initReminders(); } catch (e) { console.error('Reminders failed to start', e); }
+  try { initOnboarding(); } catch (e) { console.error('Onboarding failed to start', e); }
 }
 
 boot();
